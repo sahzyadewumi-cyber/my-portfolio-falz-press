@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Falz Press — Book Marketing & Publishing Strategy Studio</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#F5F0E8',
+            bark: '#3B2A1A',
+            mocha: '#6B4C35',
+            walnut: '#5A3E2B',
+            linen: '#EDE8DF',
+            mist: '#C8BAA8',
+            espresso: '#2B1F14',
+            ochre: '#B88746',
+          },
+          fontFamily: {
+            display: ['Cormorant Garamond', 'Georgia', 'serif'],
+            body: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+
+  <style>
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: #F5F0E8;
+      font-family: 'Inter', system-ui, sans-serif;
+      color: #3B2A1A;
+      overflow-x: hidden;
+    }
+
+    /* Logo */
+    .logo-falz {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 500;
+      font-size: 1.35rem;
+      letter-spacing: 0.05em;
+      color: #3B2A1A;
+    }
+    .logo-press {
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      font-size: 0.65rem;
+      letter-spacing: 0.28em;
+      color: #6B4C35;
+      text-transform: uppercase;
+    }
+    .logo-divider {
+      width: 1px;
+      height: 1.1rem;
+      background-color: #C8BAA8;
+      display: inline-block;
+      vertical-align: middle;
+      margin: 0 0.6rem;
+    }
+
+    /* Nav */
+    .nav-link {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 400;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #3B2A1A;
+      position: relative;
+      transition: color 0.2s ease;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: #5A3E2B;
+      transition: width 0.3s ease;
+    }
+    .nav-link:hover { color: #5A3E2B; }
+    .nav-link:hover::after { width: 100%; }
+
+    .cta-btn {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.6rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      background-color: #5A3E2B;
+      color: #F5F0E8;
+      padding: 0.75rem 1.6rem;
+      transition: all 0.25s ease;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .cta-btn:hover { background-color: #2B1F14; }
+
+    .hamburger-line {
+      display: block;
+      width: 22px;
+      height: 1.5px;
+      background-color: #3B2A1A;
+      transition: all 0.3s ease;
+      transform-origin: center;
+    }
+
+    .mobile-menu-container {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease;
+      opacity: 0;
+    }
+    .mobile-menu-container.open {
+      max-height: 500px;
+      opacity: 1;
+    }
+    .mobile-menu-inner {
+      border-top: 1px solid #C8BAA8;
+      padding: 1.25rem 0;
+    }
+
+    nav {
+      transition: box-shadow 0.3s ease, background-color 0.3s ease;
+    }
+    nav.scrolled {
+      box-shadow: 0 1px 20px rgba(59, 42, 26, 0.06);
+      background-color: rgba(245, 240, 232, 0.95);
+      backdrop-filter: blur(12px);
+    }
+
+    /* Hero */
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      z-index: 2;
+    }
+    .hero-book-bg {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      z-index: 1;
+      transform: translateX(-100%);
+      transition: transform 1s cubic-bezier(0.22, 0.61, 0.36, 1);
+    }
+    .hero-book-bg.loaded {
+      transform: translateX(0);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 3;
+      opacity: 0;
+      transform: translateX(100px);
+      transition: opacity 0.8s ease 0.5s, transform 0.8s ease 0.5s;
+    }
+    .hero-content.loaded {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .hero-eyebrow {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.6rem;
+      font-weight: 400;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: #C8BAA8;
+    }
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 500;
+      line-height: 1.05;
+      color: #F5F0E8;
+      font-size: clamp(3rem, 8vw, 7rem);
+    }
+    .hero-title em {
+      font-style: italic;
+      font-weight: 400;
+      color: #B88746;
+    }
+    .hero-sub {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 300;
+      line-height: 1.75;
+      color: #EDE8DF;
+      max-width: 34rem;
+    }
+
+    /* Buttons */
+    .btn-primary {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      background-color: #2B1F14;
+      color: #F5F0E8;
+      border-radius: 9999px;
+      padding: 0.9rem 2rem;
+      transition: all 0.25s ease;
+      white-space: nowrap;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-primary:hover {
+      background-color: #5A3E2B;
+      transform: translateY(-1px);
+      box-shadow: 0 8px 25px rgba(43, 31, 20, 0.15);
+    }
+    .btn-outline {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      background-color: transparent;
+      color: #F5F0E8;
+      border: 1px solid #C8BAA8;
+      border-radius: 9999px;
+      padding: 0.9rem 2rem;
+      transition: all 0.25s ease;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .btn-outline:hover {
+      border-color: #F5F0E8;
+      color: #F5F0E8;
+      background-color: rgba(245, 240, 232, 0.1);
+    }
+    .btn-outline-dark {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      background-color: transparent;
+      color: #3B2A1A;
+      border: 1px solid #C8BAA8;
+      border-radius: 9999px;
+      padding: 0.9rem 2rem;
+      transition: all 0.25s ease;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .btn-outline-dark:hover {
+      border-color: #5A3E2B;
+      color: #5A3E2B;
+      background-color: rgba(200, 186, 168, 0.08);
+    }
+
+    /* Fade up */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @media (max-width: 767px) {
+      .fade-up {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+    }
+
+    /* Section labels */
+    .section-label {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.58rem;
+      font-weight: 400;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: #6B4C35;
+    }
+    .section-rule {
+      display: inline-block;
+      width: 48px;
+      height: 1px;
+      background-color: #C8BAA8;
+      vertical-align: middle;
+      margin: 0 0.8rem;
+    }
+
+    .section-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 500;
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      line-height: 1.1;
+      color: #3B2A1A;
+    }
+    .section-heading em {
+      font-style: italic;
+      font-weight: 400;
+      color: #7A5230;
+    }
+
+    /* About */
+    .about-body {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.93rem;
+      font-weight: 300;
+      line-height: 1.85;
+      color: #4A3525;
+    }
+    .fo-avatar {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #E8E0D4 0%, #F5F0E8 100%);
+      border: 1px solid #C8BAA8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 15px rgba(59, 42, 26, 0.05);
+    }
+    .fo-avatar span {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 400;
+      color: #5A3E2B;
+      letter-spacing: 0.06em;
+    }
+    .founder-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      font-weight: 500;
+      color: #3B2A1A;
+    }
+    .founder-role {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.58rem;
+      font-weight: 400;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #6B4C35;
+    }
+    .meta-label {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.55rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #9E8A78;
+    }
+    .meta-value {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 300;
+      color: #4A3525;
+    }
+    .reviews-quote {
+      border-left: 2px solid #C8BAA8;
+      padding-left: 1.5rem;
+    }
+    .reviews-quote p {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.1rem;
+      font-weight: 400;
+      line-height: 1.7;
+      color: #4A3525;
+    }
+    .reviews-quote a {
+      color: #5A3E2B;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    @media (min-width: 768px) {
+      .about-sticky {
+        position: sticky;
+        top: 100px;
+        align-self: flex-start;
+      }
+    }
+
+    /* Service cards */
+    .service-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 300;
+      color: #C8BAA8;
+      letter-spacing: 0.05em;
+    }
+    .service-rule {
+      flex: 1;
+      height: 1px;
+      background-color: #E0D8CE;
+    }
+    .service-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.7rem;
+      font-weight: 500;
+      color: #3B2A1A;
+      line-height: 1.15;
+    }
+    .service-body {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 300;
+      line-height: 1.85;
+      color: #4A3525;
+    }
+    .service-card {
+      transition: all 0.3s ease;
+    }
+    .service-card:hover {
+      background-color: #F0EBE2;
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px rgba(59, 42, 26, 0.06);
+    }
+
+    /* Stats */
+    .stat-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.5rem, 5vw, 3.5rem);
+      font-weight: 500;
+      color: #3B2A1A;
+      line-height: 1;
+    }
+    .stat-label {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 400;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #6B4C35;
+    }
+
+    /* Testimonial */
+    .testimonial-card {
+      background: linear-gradient(135deg, #FBF9F5 0%, #F5F0E8 100%);
+      border: 1px solid #E0D8CE;
+      border-radius: 1rem;
+    }
+    .testimonial-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.2rem;
+      font-weight: 400;
+      line-height: 1.7;
+      color: #4A3525;
+    }
+    .testimonial-author {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #3B2A1A;
+    }
+    .testimonial-book {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 300;
+      color: #6B4C35;
+    }
+
+    /* FAQ Accordion */
+    .faq-item {
+      border-bottom: 1px solid rgba(200, 186, 168, 0.4);
+    }
+    .faq-question-btn {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      font-weight: 500;
+      color: #3B2A1A;
+      text-align: left;
+      width: 100%;
+      padding: 1.5rem 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      background: none;
+      border: none;
+      transition: color 0.2s ease;
+    }
+    .faq-question-btn:hover { color: #5A3E2B; }
+    .faq-icon {
+      font-family: 'Inter', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 300;
+      color: #C8BAA8;
+      transition: transform 0.3s ease;
+      flex-shrink: 0;
+      margin-left: 1rem;
+    }
+    .faq-answer-wrap {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, padding 0.3s ease;
+    }
+    .faq-answer-wrap.open {
+      max-height: 300px;
+      padding-bottom: 1.5rem;
+    }
+    .faq-answer {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 300;
+      line-height: 1.8;
+      color: #4A3525;
+    }
+
+    /* Process Carousel */
+    .carousel-container {
+      overflow: hidden;
+      position: relative;
+    }
+    .carousel-track {
+      display: flex;
+      transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    .carousel-slide {
+      flex: 0 0 100%;
+      padding: 0 0.5rem;
+    }
+    @media (min-width: 768px) {
+      .carousel-slide {
+        flex: 0 0 33.333%;
+      }
+    }
+    .process-step-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3.5rem;
+      font-weight: 300;
+      color: #C8BAA8;
+      line-height: 1;
+    }
+    .process-card {
+      background: #FBF9F5;
+      border: 1px solid #E0D8CE;
+      border-radius: 1rem;
+      padding: 2rem;
+      height: 100%;
+      transition: all 0.3s ease;
+    }
+    .process-card:hover {
+      box-shadow: 0 8px 25px rgba(59, 42, 26, 0.05);
+      border-color: #C8BAA8;
+    }
+    .carousel-arrow {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid #C8BAA8;
+      background: #F5F0E8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      color: #3B2A1A;
+      font-size: 1.2rem;
+    }
+    .carousel-arrow:hover {
+      background: #3B2A1A;
+      color: #F5F0E8;
+      border-color: #3B2A1A;
+    }
+    .carousel-arrow:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+
+    /* Modal Overlay */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+      backdrop-filter: blur(4px);
+    }
+    .modal-overlay.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+    .modal-content {
+      background: #F5F0E8;
+      border-radius: 1.25rem;
+      padding: 2.5rem;
+      max-width: 440px;
+      width: 90%;
+      position: relative;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.25);
+      transform: translateY(20px);
+      transition: transform 0.3s ease;
+    }
+    .modal-overlay.active .modal-content {
+      transform: translateY(0);
+    }
+    .modal-close {
+      position: absolute;
+      top: 1rem;
+      right: 1.25rem;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: #6B4C35;
+      background: none;
+      border: none;
+      transition: color 0.2s;
+    }
+    .modal-close:hover { color: #3B2A1A; }
+    .whatsapp-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      background: #25D366;
+      color: white;
+      padding: 0.9rem 1.5rem;
+      border-radius: 9999px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.25s ease;
+    }
+    .whatsapp-btn:hover {
+      background: #1ea952;
+      transform: translateY(-1px);
+    }
+
+    /* Email Form Dropdown */
+    .email-form-wrap {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.5s ease, margin 0.3s ease;
+    }
+    .email-form-wrap.open {
+      max-height: 500px;
+      margin-top: 1rem;
+    }
+    .form-input {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      border: 1px solid #D9D0C5;
+      border-radius: 0.75rem;
+      background: white;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.85rem;
+      color: #3B2A1A;
+      transition: border-color 0.2s ease;
+      outline: none;
+    }
+    .form-input:focus {
+      border-color: #5A3E2B;
+    }
+    .form-input::placeholder {
+      color: #B8A898;
+    }
+    textarea.form-input {
+      resize: vertical;
+      min-height: 100px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════════════ NAVBAR ═══════════════ -->
+  <nav id="navbar" class="w-full fixed top-0 left-0 z-50 bg-cream">
+    <div class="max-w-screen-xl mx-auto px-6 lg:px-12 xl:px-16">
+      <div class="flex items-center justify-between h-16 md:h-[72px]">
+        <a href="#top" class="flex items-center flex-shrink-0">
+          <span class="logo-falz">FALZ</span>
+          <span class="logo-divider"></span>
+          <span class="logo-press">Press</span>
+        </a>
+        <div class="hidden md:flex items-center gap-8 lg:gap-10 absolute left-1/2 -translate-x-1/2">
+          <a href="#about" class="nav-link">About</a>
+          <a href="#services" class="nav-link">Services</a>
+          <a href="#results" class="nav-link">Results</a>
+          <a href="#process" class="nav-link">Process</a>
+          <a href="#faq" class="nav-link">FAQ</a>
+          <a href="#contact" class="nav-link">Contact</a>
+        </div>
+        <button onclick="openModal()" class="hidden md:inline-block cta-btn border-none">Book a Call</button>
+        <button id="menu-toggle" class="md:hidden flex flex-col justify-center gap-[5px] p-2 -mr-2 focus:outline-none" aria-label="Toggle menu" aria-expanded="false">
+          <span class="hamburger-line" id="line1"></span>
+          <span class="hamburger-line" id="line2"></span>
+          <span class="hamburger-line" id="line3"></span>
+        </button>
+      </div>
+      <div id="mobile-menu" class="mobile-menu-container md:hidden">
+        <div class="mobile-menu-inner flex flex-col gap-1">
+          <a href="#about" class="nav-link py-3 px-1 block">About</a>
+          <a href="#services" class="nav-link py-3 px-1 block">Services</a>
+          <a href="#results" class="nav-link py-3 px-1 block">Results</a>
+          <a href="#process" class="nav-link py-3 px-1 block">Process</a>
+          <a href="#faq" class="nav-link py-3 px-1 block">FAQ</a>
+          <a href="#contact" class="nav-link py-3 px-1 block">Contact</a>
+          <button onclick="openModal()" class="cta-btn text-center mt-3 block w-full border-none">Book a Discovery Call</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="h-16 md:h-[72px]"></div>
+
+  <main id="top">
+
+  <!-- ═══════════════ HERO ═══════════════ -->
+  <section class="relative min-h-[calc(100vh-72px)] flex items-center overflow-hidden bg-espresso">
+    <div class="hero-book-bg" id="heroBookBg" style="background-image: url('https://images.unsplash.com/photo-1506880018603-83d5b814b5a6?ixlib=rb-4.0.3&auto=format&fit=crop&w=1974&q=80');"></div>
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content max-w-screen-xl mx-auto px-6 lg:px-12 xl:px-16 w-full" id="heroContent">
+      <div class="max-w-2xl">
+        <div class="flex items-center gap-2 mb-6 md:mb-8">
+          <span class="hero-eyebrow">Boutique Book Strategy Studio</span>
+        </div>
+        <h1 class="hero-title mb-6">
+          Your book<br>
+          <em>deserves to</em><br>
+          be found.
+        </h1>
+        <p class="hero-sub mb-10">
+          We help serious authors launch, position, and scale their books on Amazon and beyond — with strategy that puts the work first.
+        </p>
+        <div class="flex flex-col sm:flex-row items-start gap-4">
+          <button onclick="openModal()" class="btn-primary border-none">Book a Discovery Call</button>
+          <a href="#contact" class="btn-outline">Contact Us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ ABOUT ═══════════════ -->
+  <section id="about" class="bg-cream py-24 md:py-32">
+    <div class="max-w-screen-xl mx-auto px-6 lg:px-12 xl:px-16">
+      <div class="flex items-center gap-0 mb-14 fade-up">
+        <span class="section-rule"></span>
+        <span class="section-label">About the Studio</span>
+      </div>
+      <div class="flex flex-col md:flex-row gap-12 md:gap-20 lg:gap-28">
+        <div class="about-sticky md:w-64 lg:w-72 flex-shrink-0 fade-up">
+          <div class="fo-avatar mb-5"><span>FO</span></div>
+          <p class="founder-name">Fawas O.</p>
+          <p class="founder-role">Founder, Falz Press</p>
+          <p class="meta-label mt-6 mb-1">Based</p>
+          <p class="meta-value">Remote · Working globally</p>
+          <div class="reviews-quote mt-10 fade-up">
+            <p>Reviews — Verified client reviews from real authors, <a href="https://www.fiverr.com/" target="_blank" rel="noopener">available on Fiverr</a>.</p>
+          </div>
+        </div>
+        <div class="flex-1 max-w-2xl">
+          <h2 class="section-heading fade-up mb-8">A studio built around <em>attention</em>, not volume.</h2>
+          <div class="space-y-6">
+            <p class="about-body fade-up">Fawas O. founded Falz Press because he kept watching good books disappear. Strong writing, real ideas, authors who deserved an audience — all of it buried by poor positioning and mistimed launches.</p>
+            <p class="about-body fade-up">The studio works with a small number of authors at a time. That is deliberate. Every strategy, every piece of copy, every optimization decision gets his direct attention. If you are working with Falz Press, you are working with Fawas.</p>
+            <p class="about-body fade-up">His background is in ghostwriting — understanding how an author thinks, how they speak, and what they are actually trying to say. That instinct runs through everything the studio does. The marketing never feels disconnected from the book, because it never is.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ SERVICES ═══════════════ -->
+  <section id="services" class="bg-cream py-24 md:py-32">
+    <div class="max-w-screen-xl mx-auto px-6 lg:px-12 xl:px-16">
+      <div class="flex items-center gap-0 mb-12 fade-up">
+        <span class="section-rule"></span>
+        <span class="section-label">What We Do</span>
+      </div>
+      <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8 mb-16">
+        <h2 class="section-heading fade-up">Four disciplines.<br><em>One studio</em> behind every decision.</h2>
+        <p class="about-body fade-up lg:max-w-xs lg:text-right" style="transition-delay:0.1s">We don't sell packages. Each engagement is shaped around the book, the author, and what the market actually rewards right now.</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-px bg-mist rounded-lg overflow-hidden border border-mist shadow-sm">
+        <div class="service-card fade-up bg-cream p-8 md:p-10">
+          <div class="flex items-center gap-4 mb-6"><span class="service-num">01</span><span class="service-rule"></span></div>
+          <h3 class="service-title mb-3">Launch Strategy</h3>
+          <p class="service-body">A release without a strategy is just a date on a calendar. We build a complete launch plan around your audience, your competitive category, and the timing that gives you the strongest opening window.</p>
+        </div>
+        <div class="service-card fade-up bg-cream p-8 md:p-10" style="transition-delay:0.1s">
+          <div class="flex items-center gap-4 mb-6"><span class="service-num">02</span><span class="service-rule"></span></div>
+          <h3 class="service-title mb-3">Ghostwriting</h3>
+          <p class="service-body">Your ideas, your voice, your name on the cover. We write with authors who have something to say but need help saying it — and the people who know you will never suspect the difference.</p>
+        </div>
+        <div class="service-card fade-up bg-cream p-8 md:p-10" style="transition-delay:0.15s">
+          <div class="flex items-center gap-4 mb-6"><span class="service-num">03</span><span class="service-rule"></span></div>
+          <h3 class="service-title mb-3">Amazon Optimization</h3>
+          <p class="service-body">Amazon rewards the books that understand its algorithm. We handle keyword research, category placement, listing copy, and review strategy so your book gets discovered — not just listed.</p>
+        </div>
+        <div class="service-card fade-up bg-cream p-8 md:p-10" style="transition-delay:0.2s">
+          <div class="flex items-center gap-4 mb-6"><span class="service-num">04</span><span class="service-rule"></span></div>
+          <h3 class="service-title mb-3">Author Branding</h3>
+          <p class="service-body">A book can make your name. An author brand makes it last. We build your positioning, online presence, and the narrative that connects your book to your broader expertise and authority.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ RESULTS ═══════════════ -->
+  <section id="results" class="bg-cream py-24 md:py-32">
+    <div class="max-w-screen-xl mx-auto px-6 lg:px-12 xl:px-16">
+      <div class="flex items-center gap-0 mb-12 fade-up">
+        <span class="section-rule"></span>
+        <span class="section-label">Results & Proof</span>
+      </div>
+      <h2 class="section-heading fade-up mb-16">Books we've worked on <em>perform</em>.</h2>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mb-20">
+        <div class="fade-up text-center md:text-left"><div class="stat-number">50+</div><div class="stat-label mt-2">Books Launched</div></div>
+        <div class="fade-up text-center md:text-left" style="transition-delay:0.1s"><div class="stat-number">#1</div><div class="stat-label mt-2">Bestseller Placements</div></div>
+        <div class="fade-up text-center md:text-left" style="transition-delay:0.15s"><div class="stat-number">4.8</div><div class="stat-label mt-2">Average Rating</div></div>
+        <div class="fade-up text-center md:text-left" style="transition-delay:0.2s"><div class="stat-number">90%</div><div class="stat-label mt-2">Client Retention</div></div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="testimonial-card fade-up p-8 md:p-10">
+          <p class="testimonial-text mb-6">"Fawas didn't just help me launch — he helped me understand the entire ecosystem. My book hit #1 in its category within the first week."</p>
+          <p class="testimonial-author">Marcus T.</p><p class="testimonial-book">Author, <em>The Quiet Edge</em></p>
+        </div>
+        <div class="testimonial-card fade-up p-8 md:p-10" style="transition-delay:0.1s">
+          <p class="testimonial-text mb-6">"I had a manuscript and no plan. Falz Press turned it into a real launch. The ghostwriting was so seamless, even my editor couldn't tell where Fawas had worked."</p>
+          <p class="testimonial-author">Sarah K.</p><p class="testimonial-book">Author, <em>Unspoken Rules</em></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ PROCESS CAROUSEL ═══════════════ -->
+  <section id="process" class="bg-cream py-24 md:py-32">
+    <div class="max-w-screen-xl mx-auto px-6 lg:px-12 xl:px-16">
+      <div class="flex items-center gap-0 mb-12 fade-up">
+        <span class="section-rule"></span>
+        <span class="section-label">How We Work</span>
+      </div>
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12">
+        <h2 class="section-heading fade-up">A process that <em>respects</em> the work.</h2>
+        <div class="flex items-center gap-3 fade-up">
+          <button class="carousel-arrow" id="prevBtn" aria-label="Previous slide">&#8592;</button>
+          <button class="carousel-arrow" id="nextBtn" aria-label="Next slide">&#8594;</button>
+        </div>
+      </div>
+
+      <div class="carousel-container fade-up">
+        <div class="carousel-track" id="carouselTrack">
+          <div class="carousel-slide"><div class="process-card"><div class="process-step-num mb-4">01</div><h3 class="service-title mb-3">Discovery</h3><p class="service-body">We start with a conversation — not a form. Understanding your goals, your voice, and where your book sits in the market before anything gets built.</p></div></div>
+          <div class="carousel-slide"><div class="process-card"><div class="process-step-num mb-4">02</div><h3 class="service-title mb-3">Strategy Design</h3><p class="service-body">A bespoke plan is assembled: timelines, positioning, platforms, and messaging. Nothing templated. Everything fitted to your specific book and audience.</p></div></div>
+          <div class="carousel-slide"><div class="process-card"><div class="process-step-num mb-4">03</div><h3 class="service-title mb-3">Execution</h3><p class="service-body">We execute across channels, monitor performance, and adjust in real time. You stay informed without being overwhelmed by the details.</p></div></div>
+          <div class="carousel-slide"><div class="process-card"><div class="process-step-num mb-4">04</div><h3 class="service-title mb-3">Optimization</h3><p class="service-body">Post-launch analysis and continuous refinement. We track rankings, reviews, and conversions to maximize your book's long-term visibility and sales.</p></div></div>
+          <div class="carousel-slide"><div class="process-card"><div class="process-step-num mb-4">05</div><h3 class="service-title mb-3">Scaling</h3><p class="service-body">Once the foundation is solid, we expand — more categories, international markets, audiobook positioning, and building your author ecosystem.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ FAQ ACCORDION ═══════════════ -->
+  <section id="faq" class="bg-cream py-24 md:py-32">
+    <div class="max-w-screen-xl mx-auto px-6 lg:px-12 xl:px-16">
+      <div class="flex items-center gap-0 mb-12 fade-up">
+        <span class="section-rule"></span>
+        <span class="section-label">Common Questions</span>
+      </div>
+      <h2 class="section-heading fade-up mb-16">You probably want to <em>know</em>.</h2>
+      <div class="max-w-3xl">
+        <div class="faq-item fade-up">
+          <button class="faq-question-btn" onclick="toggleFaq(this)">
+            How is Falz Press different from a regular marketing agency?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer-wrap"><p class="faq-answer">Most agencies treat books like products. We treat them like ideas that need the right conditions to travel. We're small by design. You work directly with Fawas, not a rotating cast of account managers. Every decision is made by someone who has actually written books — not just marketed them.</p></div>
+        </div>
+        <div class="faq-item fade-up">
+          <button class="faq-question-btn" onclick="toggleFaq(this)">
+            What kind of authors do you work with?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer-wrap"><p class="faq-answer">Serious ones. That doesn't mean you need a massive platform or a publishing deal. It means you care about the work. We work with first-time authors, established professionals, and everyone in between — as long as you're committed to doing the book right.</p></div>
+        </div>
+        <div class="faq-item fade-up">
+          <button class="faq-question-btn" onclick="toggleFaq(this)">
+            How much does it cost?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer-wrap"><p class="faq-answer">Every engagement is custom-quoted based on the scope of work. We don't publish fixed pricing because we don't do fixed packages. A discovery call is the fastest way to get a clear, honest estimate for your specific book and goals.</p></div>
+        </div>
+        <div class="faq-item fade-up">
+          <button class="faq-question-btn" onclick="toggleFaq(this)">
+            Do you only work on Amazon?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer-wrap"><p class="faq-answer">Amazon is the primary battleground for most of our authors, but we think about the full picture — your website, your email list, your social presence, and your media angles. The book is the center. Everything else radiates from it.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ CONTACT ═══════════════ -->
+  <section id="contact" class="bg-cream py-24 md:py-32">
+    <div class="max-w-screen-xl mx-auto px-6 lg:px-12 xl:px-16">
+      <div class="flex items-center gap-0 mb-12 fade-up">
+        <span class="section-rule"></span>
+        <span class="section-label">Get in Touch</span>
+      </div>
+      <div class="flex flex-col lg:flex-row gap-16 lg:gap-32">
+        <div class="flex-1 fade-up">
+          <h2 class="section-heading mb-6">Ready to give your book the <em>launch it deserves?</em></h2>
+          <p class="about-body max-w-lg mb-8">Discovery calls are casual, zero-pressure, and focused on understanding your book and your goals. We'll tell you honestly if we're the right fit — and if we're not, we'll point you in the right direction.</p>
+          <div class="flex flex-wrap gap-x-12 gap-y-4">
+            <div><p class="meta-label mb-1">Email</p><p class="meta-value">hello@falzpress.com</p></div>
+            <div><p class="meta-label mb-1">Response Time</p><p class="meta-value">Within 24 hours</p></div>
+          </div>
+        </div>
+        <div class="flex-1 fade-up" style="transition-delay:0.15s">
+          <div class="flex flex-col gap-3">
+            <button onclick="openModal()" class="btn-primary w-full border-none">Schedule Your Call</button>
+            <button onclick="toggleEmailForm()" class="btn-outline-dark w-full text-center" id="emailFormToggle">Email Me Directly</button>
+            <div class="email-form-wrap" id="emailFormWrap">
+              <form id="contactForm" class="bg-white rounded-xl p-6 border border-mist space-y-4" onsubmit="handleFormSubmit(event)">
+                <input type="text" name="name" placeholder="Your full name" required class="form-input" />
+                <input type="email" name="email" placeholder="you@domain.com" required class="form-input" />
+                <select name="service" required class="form-input">
+                  <option value="">Service of Interest — Select one</option>
+                  <option value="Launch Strategy">Launch Strategy</option>
+                  <option value="Ghostwriting">Ghostwriting</option>
+                  <option value="Amazon Optimization">Amazon Optimization</option>
+                  <option value="Author Branding">Author Branding</option>
+                  <option value="Other">Other</option>
+                </select>
+                <textarea name="message" placeholder="Message" maxlength="500" class="form-input" oninput="updateCharCount(this)"></textarea>
+                <p class="text-xs text-mist text-right"><span id="charCount">0</span> / 500</p>
+                <button type="submit" class="btn-primary w-full border-none">Send Message</button>
+              </form>
+              <p id="formSuccess" class="text-center text-sm text-green-700 mt-3 hidden">Message sent successfully. We'll be in touch within 24 hours.</p>
+              <p id="formError" class="text-center text-sm text-red-600 mt-3 hidden">Something went wrong. Please email us directly at hello@falzpress.com</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="bg-cream border-t border-mist/30 py-8">
+    <div class="max-w-screen-xl mx-auto px-6 lg:px-12 xl:px-16 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center"><span class="logo-falz text-sm">FALZ</span><span class="logo-divider"></span><span class="logo-press">Press</span></div>
+      <p class="text-xs text-mocha/50">&copy; 2026 Falz Press. All rights reserved.</p>
+    </div>
+  </footer>
+
+  </main>
+
+  <!-- ═══════════════ MODAL ═══════════════ -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal()">&times;</button>
+      <h3 class="founder-name mb-2">Book a Discovery Call</h3>
+      <p class="text-sm text-mocha mb-6">You'll speak directly with Fawas. No gatekeepers, no sales scripts — just a conversation about your book.</p>
+      <p class="text-xs text-mist mb-6 text-center">Free · 30 minutes · No commitment</p>
+      <a href="https://wa.me/1234567890?text=Hello%20Fawas,%20I'd%20like%20to%20discuss%20my%20book%20project%20with%20Falz%20Press." target="_blank" rel="noopener" class="whatsapp-btn w-full mb-3">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Chat on WhatsApp
+      </a>
+      <p class="text-xs text-center text-mist">or email <a href="mailto:hello@falzpress.com" class="text-walnut underline underline-offset-2">hello@falzpress.com</a></p>
+    </div>
+  </div>
+
+  <script>
+    // ── Hero animation on load ──
+    window.addEventListener('DOMContentLoaded', () => {
+      setTimeout(() => {
+        document.getElementById('heroBookBg').classList.add('loaded');
+        document.getElementById('heroContent').classList.add('loaded');
+      }, 200);
+    });
+
+    // ── Hamburger menu ──
+    const toggle = document.getElementById('menu-toggle');
+    const menu = document.getElementById('mobile-menu');
+    const l1 = document.getElementById('line1');
+    const l2 = document.getElementById('line2');
+    const l3 = document.getElementById('line3');
+    let menuOpen = false;
+
+    toggle.addEventListener('click', () => {
+      menuOpen = !menuOpen;
+      if (menuOpen) {
+        menu.classList.add('open');
+        toggle.setAttribute('aria-expanded', 'true');
+        l1.style.transform = 'translateY(6.5px) rotate(45deg)';
+        l2.style.opacity = '0';
+        l3.style.transform = 'translateY(-6.5px) rotate(-45deg)';
+      } else {
+        menu.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+        l1.style.transform = '';
+        l2.style.opacity = '';
+        l3.style.transform = '';
+      }
+    });
+
+    menu.querySelectorAll('a, button').forEach(el => {
+      el.addEventListener('click', () => {
+        menuOpen = false;
+        menu.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+        l1.style.transform = '';
+        l2.style.opacity = '';
+        l3.style.transform = '';
+      });
+    });
+
+    // ── Navbar scroll ──
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 10);
+    });
+
+    // ── FAQ Accordion ──
+    function toggleFaq(btn) {
+      const wrap = btn.nextElementSibling;
+      const icon = btn.querySelector('.faq-icon');
+      const isOpen = wrap.classList.contains('open');
+
+      // Close all
+      document.querySelectorAll('.faq-answer-wrap').forEach(w => w.classList.remove('open'));
+      document.querySelectorAll('.faq-icon').forEach(i => i.textContent = '+');
+
+      // Open clicked
+      if (!isOpen) {
+        wrap.classList.add('open');
+        icon.textContent = '−';
+      }
+    }
+
+    // ── Process Carousel ──
+    const track = document.getElementById('carouselTrack');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const slides = track.querySelectorAll('.carousel-slide');
+    let currentIndex = 0;
+    let slidesPerView = 1;
+
+    function updateSlidesPerView() {
+      slidesPerView = window.innerWidth >= 768 ? 3 : 1;
+    }
+
+    function moveCarousel() {
+      const slideWidth = track.clientWidth / slidesPerView;
+      track.style.transform = `translateX(-${currentIndex * slideWidth}px)`;
+      const maxIndex = slides.length - slidesPerView;
+      prevBtn.disabled = currentIndex === 0;
+      nextBtn.disabled = currentIndex >= maxIndex;
+    }
+
+    prevBtn.addEventListener('click', () => {
+      if (currentIndex > 0) {
+        currentIndex--;
+        moveCarousel();
+      }
+    });
+
+    nextBtn.addEventListener('click', () => {
+      const maxIndex = slides.length - slidesPerView;
+      if (currentIndex < maxIndex) {
+        currentIndex++;
+        moveCarousel();
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      updateSlidesPerView();
+      const maxIndex = slides.length - slidesPerView;
+      if (currentIndex > maxIndex) currentIndex = maxIndex;
+      moveCarousel();
+    });
+
+    updateSlidesPerView();
+    moveCarousel();
+
+    // ── Modal ──
+    function openModal() {
+      document.getElementById('modalOverlay').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      document.getElementById('modalOverlay').classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('modalOverlay').addEventListener('click', function(e) {
+      if (e.target === this) closeModal();
+    });
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    // ── Email Form Dropdown ──
+    function toggleEmailForm() {
+      const wrap = document.getElementById('emailFormWrap');
+      const btn = document.getElementById('emailFormToggle');
+      const isOpen = wrap.classList.contains('open');
+      if (isOpen) {
+        wrap.classList.remove('open');
+        btn.textContent = 'Email Me Directly';
+      } else {
+        wrap.classList.add('open');
+        btn.textContent = 'Close Email Form';
+      }
+    }
+
+    // ── Character count ──
+    function updateCharCount(textarea) {
+      document.getElementById('charCount').textContent = textarea.value.length;
+    }
+
+    // ── Formspree form submission ──
+    async function handleFormSubmit(e) {
+      e.preventDefault();
+      const form = e.target;
+      const successMsg = document.getElementById('formSuccess');
+      const errorMsg = document.getElementById('formError');
+
+      // Hide previous messages
+      successMsg.classList.add('hidden');
+      errorMsg.classList.add('hidden');
+
+      const formData = new FormData(form);
+
+      try {
+        const response = await fetch('https://formspree.io/f/YOUR_FORM_ID', {
+          method: 'POST',
+          body: formData,
+          headers: {
+            'Accept': 'application/json'
+          }
+        });
+
+        if (response.ok) {
+          form.reset();
+          document.getElementById('charCount').textContent = '0';
+          successMsg.classList.remove('hidden');
+        } else {
+          errorMsg.classList.remove('hidden');
+        }
+      } catch (err) {
+        errorMsg.classList.remove('hidden');
+      }
+    }
+
+    // ── Fade-up animations ──
+    const fadeEls = document.querySelectorAll('.fade-up');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) e.target.classList.add('visible');
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+    fadeEls.forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
